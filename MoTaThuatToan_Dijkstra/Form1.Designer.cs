@@ -42,24 +42,25 @@
             // 
             this.txtInput.BackColor = System.Drawing.SystemColors.Window;
             this.txtInput.ForeColor = System.Drawing.SystemColors.WindowText;
-            this.txtInput.Location = new System.Drawing.Point(30, 28);
+            this.txtInput.Location = new System.Drawing.Point(24, 10);
             this.txtInput.Multiline = true;
             this.txtInput.Name = "txtInput";
-            this.txtInput.Size = new System.Drawing.Size(250, 250);
+            this.txtInput.Size = new System.Drawing.Size(286, 250);
             this.txtInput.TabIndex = 0;
             // 
             // btnRun
             // 
-            this.btnRun.Location = new System.Drawing.Point(328, 321);
+            this.btnRun.Location = new System.Drawing.Point(24, 270);
             this.btnRun.Name = "btnRun";
             this.btnRun.Size = new System.Drawing.Size(140, 24);
             this.btnRun.TabIndex = 1;
             this.btnRun.Text = "Chạy thuật toán";
             this.btnRun.UseVisualStyleBackColor = true;
+            this.btnRun.Click += new System.EventHandler(this.btnRun_Click);
             // 
             // btnNext
             // 
-            this.btnNext.Location = new System.Drawing.Point(328, 292);
+            this.btnNext.Location = new System.Drawing.Point(170, 270);
             this.btnNext.Name = "btnNext";
             this.btnNext.Size = new System.Drawing.Size(140, 23);
             this.btnNext.TabIndex = 2;
@@ -68,7 +69,7 @@
             // 
             // btnAuto
             // 
-            this.btnAuto.Location = new System.Drawing.Point(328, 373);
+            this.btnAuto.Location = new System.Drawing.Point(93, 300);
             this.btnAuto.Name = "btnAuto";
             this.btnAuto.Size = new System.Drawing.Size(140, 23);
             this.btnAuto.TabIndex = 3;
@@ -77,30 +78,31 @@
             // 
             // lblResult
             // 
-            this.lblResult.AutoSize = true;
-            this.lblResult.Location = new System.Drawing.Point(470, 172);
+            this.lblResult.Location = new System.Drawing.Point(21, 338);
             this.lblResult.Name = "lblResult";
-            this.lblResult.Size = new System.Drawing.Size(44, 16);
+            this.lblResult.Size = new System.Drawing.Size(286, 92);
             this.lblResult.TabIndex = 4;
             this.lblResult.Text = "label1";
+            this.lblResult.Click += new System.EventHandler(this.lblResult_Click);
             // 
             // lstLog
             // 
             this.lstLog.FormattingEnabled = true;
             this.lstLog.ItemHeight = 16;
-            this.lstLog.Location = new System.Drawing.Point(514, 47);
+            this.lstLog.Location = new System.Drawing.Point(325, 10);
             this.lstLog.Name = "lstLog";
-            this.lstLog.Size = new System.Drawing.Size(120, 84);
+            this.lstLog.Size = new System.Drawing.Size(463, 420);
             this.lstLog.TabIndex = 5;
             // 
             // picGraph
             // 
             this.picGraph.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.picGraph.Location = new System.Drawing.Point(12, -6);
+            this.picGraph.Location = new System.Drawing.Point(12, -63);
             this.picGraph.Name = "picGraph";
-            this.picGraph.Size = new System.Drawing.Size(650, 580);
+            this.picGraph.Size = new System.Drawing.Size(776, 580);
             this.picGraph.TabIndex = 6;
             this.picGraph.TabStop = false;
+            this.picGraph.Click += new System.EventHandler(this.picGraph_Click);
             // 
             // Form1
             // 
