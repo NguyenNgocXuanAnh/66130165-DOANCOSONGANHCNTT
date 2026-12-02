@@ -72,6 +72,6 @@ void dijkstra_algo(){
 	reverse(truyvet.begin(), truyvet.end());//dao lai
 	printf("%d\n",min_dis[v]);
 	for (int i=0; i<(int)truyvet.size(); i++){
-		printf("%d\t", truyvet[i]);
+		printf("%d  ", truyvet[i]);
 	}
 }

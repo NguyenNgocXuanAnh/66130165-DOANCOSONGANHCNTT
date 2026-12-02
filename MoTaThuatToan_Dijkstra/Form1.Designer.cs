@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.txtInput = new System.Windows.Forms.TextBox();
             this.btnRun = new System.Windows.Forms.Button();
             this.btnNext = new System.Windows.Forms.Button();
@@ -35,6 +36,7 @@
             this.lblResult = new System.Windows.Forms.Label();
             this.lstLog = new System.Windows.Forms.ListBox();
             this.picGraph = new System.Windows.Forms.PictureBox();
+            this.timeline = new System.Windows.Forms.Timer(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.picGraph)).BeginInit();
             this.SuspendLayout();
             // 
@@ -77,6 +79,7 @@
             this.btnAuto.TabIndex = 3;
             this.btnAuto.Text = "Tự chạy";
             this.btnAuto.UseVisualStyleBackColor = true;
+            this.btnAuto.Click += new System.EventHandler(this.btnAuto_Click);
             // 
             // lblResult
             // 
@@ -84,7 +87,7 @@
             this.lblResult.Name = "lblResult";
             this.lblResult.Size = new System.Drawing.Size(331, 176);
             this.lblResult.TabIndex = 4;
-            this.lblResult.Text = "label1";
+            this.lblResult.Text = "Chi phí đường đi";
             this.lblResult.Click += new System.EventHandler(this.lblResult_Click);
             // 
             // lstLog
@@ -107,10 +110,17 @@
             this.picGraph.Click += new System.EventHandler(this.picGraph_Click);
             this.picGraph.Paint += new System.Windows.Forms.PaintEventHandler(this.picGraph_Paint);
             // 
+            // timeline
+            // 
+            this.timeline.Enabled = true;
+            this.timeline.Interval = 1000;
+            this.timeline.Tick += new System.EventHandler(this.timeline_Tick);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.SystemColors.ControlLight;
             this.ClientSize = new System.Drawing.Size(1471, 735);
             this.Controls.Add(this.lstLog);
             this.Controls.Add(this.lblResult);
@@ -121,6 +131,7 @@
             this.Controls.Add(this.picGraph);
             this.Name = "Form1";
             this.Text = "Form1";
+            this.Load += new System.EventHandler(this.Form1_Load);
             ((System.ComponentModel.ISupportInitialize)(this.picGraph)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -136,6 +147,7 @@
         private System.Windows.Forms.Label lblResult;
         private System.Windows.Forms.ListBox lstLog;
         private System.Windows.Forms.PictureBox picGraph;
+        private System.Windows.Forms.Timer timeline;
     }
 }
 
