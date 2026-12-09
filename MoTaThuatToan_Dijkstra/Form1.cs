@@ -228,6 +228,10 @@ namespace MoTaThuatToan_Dijkstra
             picGraph.Invalidate();
 
         }
+        private void btnReturn_Click(object sender, EventArgs e)
+        {
+
+        }
 
         private Point[] GetPositions()
         {

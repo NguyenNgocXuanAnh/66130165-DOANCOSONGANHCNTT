@@ -37,7 +37,7 @@
             this.lstLog = new System.Windows.Forms.ListBox();
             this.picGraph = new System.Windows.Forms.PictureBox();
             this.timeline = new System.Windows.Forms.Timer(this.components);
-            this.btnLast = new System.Windows.Forms.Button();
+            this.btnReturn = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.picGraph)).BeginInit();
             this.SuspendLayout();
             // 
@@ -117,14 +117,15 @@
             this.timeline.Interval = 1000;
             this.timeline.Tick += new System.EventHandler(this.timeline_Tick);
             // 
-            // btnLast
+            // btnReturn
             // 
-            this.btnLast.Location = new System.Drawing.Point(336, 90);
-            this.btnLast.Name = "btnLast";
-            this.btnLast.Size = new System.Drawing.Size(141, 35);
-            this.btnLast.TabIndex = 7;
-            this.btnLast.Text = "Bước trước";
-            this.btnLast.UseVisualStyleBackColor = true;
+            this.btnReturn.Location = new System.Drawing.Point(336, 90);
+            this.btnReturn.Name = "btnReturn";
+            this.btnReturn.Size = new System.Drawing.Size(141, 35);
+            this.btnReturn.TabIndex = 7;
+            this.btnReturn.Text = "Bước trước";
+            this.btnReturn.UseVisualStyleBackColor = true;
+            this.btnReturn.Click += new System.EventHandler(this.btnReturn_Click);
             // 
             // Form1
             // 
@@ -132,7 +133,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ControlLight;
             this.ClientSize = new System.Drawing.Size(1471, 735);
-            this.Controls.Add(this.btnLast);
+            this.Controls.Add(this.btnReturn);
             this.Controls.Add(this.lstLog);
             this.Controls.Add(this.lblResult);
             this.Controls.Add(this.btnAuto);
@@ -159,7 +160,7 @@
         private System.Windows.Forms.ListBox lstLog;
         private System.Windows.Forms.PictureBox picGraph;
         private System.Windows.Forms.Timer timeline;
-        private System.Windows.Forms.Button btnLast;
+        private System.Windows.Forms.Button btnReturn;
     }
 }
 
