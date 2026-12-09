@@ -37,6 +37,7 @@
             this.lstLog = new System.Windows.Forms.ListBox();
             this.picGraph = new System.Windows.Forms.PictureBox();
             this.timeline = new System.Windows.Forms.Timer(this.components);
+            this.btnLast = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.picGraph)).BeginInit();
             this.SuspendLayout();
             // 
@@ -63,9 +64,9 @@
             // 
             // btnNext
             // 
-            this.btnNext.Location = new System.Drawing.Point(524, 22);
+            this.btnNext.Location = new System.Drawing.Point(502, 90);
             this.btnNext.Name = "btnNext";
-            this.btnNext.Size = new System.Drawing.Size(140, 40);
+            this.btnNext.Size = new System.Drawing.Size(151, 35);
             this.btnNext.TabIndex = 2;
             this.btnNext.Text = "Bước tiếp";
             this.btnNext.UseVisualStyleBackColor = true;
@@ -73,9 +74,9 @@
             // 
             // btnAuto
             // 
-            this.btnAuto.Location = new System.Drawing.Point(433, 81);
+            this.btnAuto.Location = new System.Drawing.Point(502, 23);
             this.btnAuto.Name = "btnAuto";
-            this.btnAuto.Size = new System.Drawing.Size(145, 34);
+            this.btnAuto.Size = new System.Drawing.Size(151, 39);
             this.btnAuto.TabIndex = 3;
             this.btnAuto.Text = "Tự chạy";
             this.btnAuto.UseVisualStyleBackColor = true;
@@ -116,12 +117,22 @@
             this.timeline.Interval = 1000;
             this.timeline.Tick += new System.EventHandler(this.timeline_Tick);
             // 
+            // btnLast
+            // 
+            this.btnLast.Location = new System.Drawing.Point(336, 90);
+            this.btnLast.Name = "btnLast";
+            this.btnLast.Size = new System.Drawing.Size(141, 35);
+            this.btnLast.TabIndex = 7;
+            this.btnLast.Text = "Bước trước";
+            this.btnLast.UseVisualStyleBackColor = true;
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ControlLight;
             this.ClientSize = new System.Drawing.Size(1471, 735);
+            this.Controls.Add(this.btnLast);
             this.Controls.Add(this.lstLog);
             this.Controls.Add(this.lblResult);
             this.Controls.Add(this.btnAuto);
@@ -148,6 +159,7 @@
         private System.Windows.Forms.ListBox lstLog;
         private System.Windows.Forms.PictureBox picGraph;
         private System.Windows.Forms.Timer timeline;
+        private System.Windows.Forms.Button btnLast;
     }
 }
 
