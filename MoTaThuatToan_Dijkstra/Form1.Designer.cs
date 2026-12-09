@@ -55,7 +55,7 @@
             // 
             this.btnRun.Location = new System.Drawing.Point(336, 23);
             this.btnRun.Name = "btnRun";
-            this.btnRun.Size = new System.Drawing.Size(140, 24);
+            this.btnRun.Size = new System.Drawing.Size(141, 39);
             this.btnRun.TabIndex = 1;
             this.btnRun.Text = "Chạy thuật toán";
             this.btnRun.UseVisualStyleBackColor = true;
@@ -65,7 +65,7 @@
             // 
             this.btnNext.Location = new System.Drawing.Point(524, 22);
             this.btnNext.Name = "btnNext";
-            this.btnNext.Size = new System.Drawing.Size(140, 23);
+            this.btnNext.Size = new System.Drawing.Size(140, 40);
             this.btnNext.TabIndex = 2;
             this.btnNext.Text = "Bước tiếp";
             this.btnNext.UseVisualStyleBackColor = true;
@@ -73,9 +73,9 @@
             // 
             // btnAuto
             // 
-            this.btnAuto.Location = new System.Drawing.Point(437, 99);
+            this.btnAuto.Location = new System.Drawing.Point(433, 81);
             this.btnAuto.Name = "btnAuto";
-            this.btnAuto.Size = new System.Drawing.Size(140, 23);
+            this.btnAuto.Size = new System.Drawing.Size(145, 34);
             this.btnAuto.TabIndex = 3;
             this.btnAuto.Text = "Tự chạy";
             this.btnAuto.UseVisualStyleBackColor = true;

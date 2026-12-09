@@ -22,9 +22,72 @@ namespace MoTaThuatToan_Dijkstra
         bool finished = false;
         string resultText = "";
         bool isAutoRunning = false;
+        const int NodeR = 22;      // bán kính đỉnh (đổi cho khớp bán kính bạn vẽ)
+        int dragIdx = -1;          // chỉ số đỉnh đang được kéo (-1 là không kéo đỉnh nào)
+        Point dragOff;             // độ lệch giữa vị trí chuột và tâm đỉnh
         public Form1()
         {
             InitializeComponent();
+
+            typeof(Control).GetProperty(
+                "DoubleBuffered",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic
+            )?.SetValue(picGraph, true, null);
+
+            picGraph.MouseDown += picGraph_MouseDown;
+            picGraph.MouseMove += picGraph_MouseMove;
+            picGraph.MouseUp += picGraph_MouseUp;
+        }
+
+        private int HitNode(Point p)
+        {
+            if (nodePos == null || nodePos.Length <= 1) return -1;
+
+            // Duyệt ngược từ đỉnh vẽ sau cùng (nằm trên) về 1
+            for (int i = Math.Min(n, nodePos.Length - 1); i >= 1; i--)
+            {
+                int dx = p.X - nodePos[i].X;
+                int dy = p.Y - nodePos[i].Y;
+                if (dx * dx + dy * dy <= NodeR * NodeR)
+                    return i;
+            }
+            return -1;
+        }
+
+        private void picGraph_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button != MouseButtons.Left) return;
+
+            dragIdx = HitNode(e.Location);
+            if (dragIdx >= 1)
+            {
+                dragOff = new Point(nodePos[dragIdx].X - e.X, nodePos[dragIdx].Y - e.Y);
+                picGraph.Cursor = Cursors.SizeAll;
+            }
+        }
+
+        private void picGraph_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (dragIdx >= 1 && dragIdx < nodePos.Length)
+            {
+                int x = Math.Max(NodeR, Math.Min(picGraph.Width - NodeR, e.X + dragOff.X));
+                int y = Math.Max(NodeR, Math.Min(picGraph.Height - NodeR, e.Y + dragOff.Y));
+                nodePos[dragIdx] = new Point(x, y);
+                picGraph.Invalidate();
+            }
+            else
+            {
+                picGraph.Cursor = HitNode(e.Location) >= 1 ? Cursors.Hand : Cursors.Default;
+            }
+        }
+
+        private void picGraph_MouseUp(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                dragIdx = -1;
+                picGraph.Cursor = HitNode(e.Location) >= 1 ? Cursors.Hand : Cursors.Default;
+            }
         }
 
         private void textBox1_TextChanged(object sender, EventArgs e)
@@ -170,24 +233,39 @@ namespace MoTaThuatToan_Dijkstra
         {
             if (n <= 0) return new Point[0];
 
-            // Chỉ khởi tạo vị trí khi n thay đổi hoặc chưa có mảng vị trí
             if (nodePos == null || nodePos.Length != n + 1)
             {
                 nodePos = new Point[n + 1];
                 int pad = 50;
                 int maxX = Math.Max(pad + 20, picGraph.Width - pad);
                 int maxY = Math.Max(pad + 20, picGraph.Height - pad);
+                int minDist = 90;
 
                 for (int i = 1; i <= n; i++)
                 {
-                    int x = rng.Next(pad, maxX);
-                    int y = rng.Next(pad, maxY);
-                    nodePos[i] = new Point(x, y);
+                    Point best = new Point(rng.Next(pad, maxX), rng.Next(pad, maxY));
+                    for (int attempt = 0; attempt < 300; attempt++)
+                    {
+                        Point c = new Point(rng.Next(pad, maxX), rng.Next(pad, maxY));
+                        bool ok = true;
+                        for (int j = 1; j < i; j++)
+                        {
+                            int dx = c.X - nodePos[j].X;
+                            int dy = c.Y - nodePos[j].Y;
+                            if (dx * dx + dy * dy < minDist * minDist)
+                            {
+                                ok = false;
+                                break;
+                            }
+                        }
+                        best = c;
+                        if (ok) break;
+                    }
+                    nodePos[i] = best;
                 }
             }
 
             return nodePos;
-
         }
 
         private void picGraph_Paint(object sender, PaintEventArgs e)
