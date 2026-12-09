@@ -43,7 +43,7 @@
             // 
             // txtInput
             // 
-            this.txtInput.BackColor = System.Drawing.SystemColors.Window;
+            this.txtInput.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.txtInput.ForeColor = System.Drawing.SystemColors.WindowText;
             this.txtInput.Location = new System.Drawing.Point(24, 10);
             this.txtInput.Multiline = true;
@@ -54,7 +54,7 @@
             // 
             // btnRun
             // 
-            this.btnRun.Location = new System.Drawing.Point(336, 23);
+            this.btnRun.Location = new System.Drawing.Point(336, 46);
             this.btnRun.Name = "btnRun";
             this.btnRun.Size = new System.Drawing.Size(141, 39);
             this.btnRun.TabIndex = 1;
@@ -64,7 +64,7 @@
             // 
             // btnNext
             // 
-            this.btnNext.Location = new System.Drawing.Point(502, 90);
+            this.btnNext.Location = new System.Drawing.Point(502, 125);
             this.btnNext.Name = "btnNext";
             this.btnNext.Size = new System.Drawing.Size(151, 35);
             this.btnNext.TabIndex = 2;
@@ -74,7 +74,7 @@
             // 
             // btnAuto
             // 
-            this.btnAuto.Location = new System.Drawing.Point(502, 23);
+            this.btnAuto.Location = new System.Drawing.Point(502, 46);
             this.btnAuto.Name = "btnAuto";
             this.btnAuto.Size = new System.Drawing.Size(151, 39);
             this.btnAuto.TabIndex = 3;
@@ -84,15 +84,17 @@
             // 
             // lblResult
             // 
-            this.lblResult.Location = new System.Drawing.Point(333, 168);
+            this.lblResult.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
+            this.lblResult.Location = new System.Drawing.Point(327, 209);
             this.lblResult.Name = "lblResult";
-            this.lblResult.Size = new System.Drawing.Size(331, 176);
+            this.lblResult.Size = new System.Drawing.Size(337, 135);
             this.lblResult.TabIndex = 4;
             this.lblResult.Text = "Chi phí đường đi";
             this.lblResult.Click += new System.EventHandler(this.lblResult_Click);
             // 
             // lstLog
             // 
+            this.lstLog.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.lstLog.FormattingEnabled = true;
             this.lstLog.ItemHeight = 16;
             this.lstLog.Location = new System.Drawing.Point(24, 361);
@@ -119,7 +121,7 @@
             // 
             // btnReturn
             // 
-            this.btnReturn.Location = new System.Drawing.Point(336, 90);
+            this.btnReturn.Location = new System.Drawing.Point(336, 125);
             this.btnReturn.Name = "btnReturn";
             this.btnReturn.Size = new System.Drawing.Size(141, 35);
             this.btnReturn.TabIndex = 7;
@@ -131,7 +133,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.SystemColors.ControlLight;
+            this.BackColor = System.Drawing.SystemColors.Info;
             this.ClientSize = new System.Drawing.Size(1471, 735);
             this.Controls.Add(this.btnReturn);
             this.Controls.Add(this.lstLog);

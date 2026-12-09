@@ -25,6 +25,7 @@ namespace MoTaThuatToan_Dijkstra
         const int NodeR = 22;      // bán kính đỉnh (đổi cho khớp bán kính bạn vẽ)
         int dragIdx = -1;          // chỉ số đỉnh đang được kéo (-1 là không kéo đỉnh nào)
         Point dragOff;             // độ lệch giữa vị trí chuột và tâm đỉnh
+        List<int> stepHistory = new List<int>(); // lưu stepIndex sau mỗi lần bấm Bước tiếp
         public Form1()
         {
             InitializeComponent();
@@ -228,9 +229,65 @@ namespace MoTaThuatToan_Dijkstra
             picGraph.Invalidate();
 
         }
+
         private void btnReturn_Click(object sender, EventArgs e)
         {
+            timeline.Stop();
+            btnAuto.Text = "Tự chạy";
 
+            if (stepHistory.Count == 0 || dist == null || dist.Length != n + 1)
+                return;
+
+            int target = stepHistory[stepHistory.Count - 1];
+            stepHistory.RemoveAt(stepHistory.Count - 1);
+
+            // Đặt lại dist, trạng thái và nhật ký từ đầu đến đúng mốc 'target'
+            for (int i = 1; i <= n; i++) dist[i] = -1;
+            if (u >= 1 && u <= n) dist[u] = 0;
+
+            curNode = -1;
+            relU = -1;
+            relV = -1;
+            finished = false;
+            lblResult.Text = "";
+            lstLog.Items.Clear();
+
+            for (int i = 0; i < target && i < steps.Count; i++)
+            {
+                string[] st = steps[i];
+                relU = -1;
+                relV = -1;
+
+                if (st[0] == "POP")
+                {
+                    curNode = int.Parse(st[1]);
+                    lstLog.Items.Add("Lấy đỉnh " + st[1] + " ra xét");
+                }
+                else if (st[0] == "UPDATE")
+                {
+                    relU = int.Parse(st[1]);
+                    relV = int.Parse(st[2]);
+                    dist[int.Parse(st[2])] = int.Parse(st[3]);
+                    lstLog.Items.Add("Cập nhật khoảng cách từ " + st[1] + " đến " + st[2] + " = " + st[3]);
+                }
+                else if (st[0] == "SKIP")
+                {
+                    lstLog.Items.Add("Bỏ qua đỉnh " + st[1] + " vì đã xét rồi");
+                }
+                else if (st[0] == "DONE")
+                {
+                    curNode = -1;
+                    finished = true;
+                    lblResult.Text = resultText;
+                    lstLog.Items.Add("Hoàn tất mô tả thuật toán - Định tuyến đường đi");
+                }
+            }
+
+            stepIndex = target;
+            if (lstLog.Items.Count > 0)
+                lstLog.TopIndex = lstLog.Items.Count - 1;
+
+            picGraph.Invalidate();
         }
 
         private Point[] GetPositions()
@@ -400,6 +457,7 @@ namespace MoTaThuatToan_Dijkstra
             }
             lstLog.TopIndex = lstLog.Items.Count - 1;
             picGraph.Invalidate();
+            stepHistory.Add(stepIndex - 1); 
         }
     }
 }
