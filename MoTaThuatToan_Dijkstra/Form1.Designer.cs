@@ -144,7 +144,7 @@
             this.Controls.Add(this.txtInput);
             this.Controls.Add(this.picGraph);
             this.Name = "Form1";
-            this.Text = "Form1";
+            this.Text = "Dijkstra";
             this.Load += new System.EventHandler(this.Form1_Load);
             ((System.ComponentModel.ISupportInitialize)(this.picGraph)).EndInit();
             this.ResumeLayout(false);
