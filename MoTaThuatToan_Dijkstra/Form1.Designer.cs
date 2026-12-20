@@ -116,7 +116,7 @@
             // timeline
             // 
             this.timeline.Enabled = true;
-            this.timeline.Interval = 1000;
+            this.timeline.Interval = 500;
             this.timeline.Tick += new System.EventHandler(this.timeline_Tick);
             // 
             // btnReturn

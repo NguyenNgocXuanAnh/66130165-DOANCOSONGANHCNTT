@@ -1,5 +1,5 @@
 #include<bits/stdc++.h> //thu vien tong hop
-#define N 100
+#define N 1e5 + 10  
 using namespace std; 
 vector<vector<pair<int,int>>>g;
 int n, m, u, v;
