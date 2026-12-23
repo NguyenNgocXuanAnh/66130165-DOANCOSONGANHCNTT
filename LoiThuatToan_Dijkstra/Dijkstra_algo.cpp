@@ -6,20 +6,18 @@ int n, m, u, v;
 int vet[N], min_dis[N];
 void nhap();
 void dijkstra_algo();
-FILE *fsteps;
 
 int main(){
 	freopen("input.txt","r",stdin);
 	freopen("output.txt","w",stdout);
-	fsteps = fopen("steps.txt","w");
+	freopen("steps.txt","w",stdout);
 	nhap();
 	dijkstra_algo();
-	fclose(fsteps);
 	return 0;
 }
 void nhap(){
 	scanf("%d %d %d %d", &n, &m, &u, &v); 
-	g.resize(n+100, vector<pair<int,int>>());//chinh kich thuoc vector, voi moi phan tu con la 1 vector rong
+	g.resize(n+100, vector<pair<int,int>>()); //chinh kich thuoc vector, voi moi phan tu con la 1 vector rong
 	int ut, vt, w;
 	for(int i=0; i<m; i++){
 		scanf ("%d %d %d", &ut, &vt, &w);
